@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Quick Static Report</title>
+    <style>body{font-family:system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:40px}</style>
+  </head>
+  <body>
+    <h1>Quick Static Report</h1>
+    <p>This is a simple static report page served from the project root.</p>
+    <ul>
+      <li>Total log rows: <span id="total">(fetching...)</span></li>
+      <li>Sample entries:</li>
+    </ul>
+    <pre id="sample">(loading...)</pre>
+    <script>
+      fetch('/api/sample')
+        .then(r=>r.json())
+        .then(j=>{
+          document.getElementById('total').textContent = j.total;
+          document.getElementById('sample').textContent = JSON.stringify(j.sample, null, 2);
+        })
+        .catch(()=>{
+          document.getElementById('total').textContent = 'n/a';
+          document.getElementById('sample').textContent = 'Could not fetch sample.';
+        })
+    </script>
+  </body>
+</html>
